@@ -1,47 +1,50 @@
-# AstraLink 一个多vpn调度小工具
+# AstraLink
 
-**多节点管理，自动择优切换。**
+在一个窗口里比较多个代理客户端的线路。连接不稳时，AstraLink 会自动尝试切换到更稳的那一条。
 
-[下载 Windows x64 版](https://github.com/kkwang-12/Astra-Line-Assistant/releases/latest/download/Astra-Windows-x64.zip)　·　[安装与使用](#安装与使用)　·　[发行说明](https://github.com/kkwang-12/Astra-Line-Assistant/releases/latest)
+[下载 Windows x64 版](https://github.com/kkwang-12/AstraLink/releases/latest/download/Astra-Windows-x64.zip)　·　[快速开始](#快速开始)　·　[发行说明](https://github.com/kkwang-12/AstraLink/releases/latest)
 
-![一键测速，自动选优。Astra 主窗口展示当前连接和多客户端线路列表。](docs/overview.png)
+![AstraLink 主窗口，显示当前连接和不同客户端的测速结果](docs/overview.png)
 
-## 适合谁
+## 怎么选线，什么时候切换？
 
-适合有多个代理节点、想随网络变化自动切换的人。
+**一键选优**　点击后，AstraLink 会重新检测已启用的线路，结合本轮结果、近期成功率和响应时间，选出一条可用线路。延迟最低的那条，未必最稳。
 
-**逐个测速**　Astra 可在兼容的 Clash Verge Rev 日本节点组内逐个检测，自动切换到更优节点。
+**自动优选**　开启后，AstraLink 通常每两分钟复测一次。日常使用时，偶尔一次延迟升高不会触发换线。只有当前线路连续检测不通过，或同一条备用线路连续多轮明显领先，才会尝试切换。
 
-**跨客户端选优**　在一个窗口比较多条线路的响应时间和成功率。点「一键选优」，立即重新检测，选出综合表现最好的可用线路。
+每次切换后，AstraLink 都会再测一次。如果新线路未通过检测，它会尝试恢复原来的代理设置。
 
-**自动切换**　Astra 通常每两分钟复测一次。当前线路持续失效，或另一条线路持续领先时，自动切换并复测。
+![自动优选开关位于线路列表下方](docs/auto-switch.png)
 
-你需要自备客户端和线路。其他客户端自行管理组内节点。
+## 快速开始
 
-![线路不稳，自动切换。在线路列表下方开启「自动优选」。](docs/auto-switch.png)
+适用于 Windows 10 22H2 和 Windows 11 的 x64 版本。请先准备好自己的代理客户端和线路。
 
-## 安装与使用
+> **只想测速？** 「自动优选」默认开启，可能会更改 Windows 系统代理。请在添加客户端前关闭它，添加后点「重新测速」即可。
 
-1. **解压即用。** [下载压缩包](https://github.com/kkwang-12/Astra-Line-Assistant/releases/latest/download/Astra-Windows-x64.zip)，全部解压，双击 `Astra.exe`。适用于 Windows 10 22H2 和 Windows 11 x64。
-2. **添加客户端。** 打开常用的代理客户端，在 Astra 点「＋ 添加」。选择程序，填入 HTTP 或混合端口。看到 `127.0.0.1:7890`，就填 `7890`。每个客户端用不同的端口。
-3. **一键选优。** 看到「已连接」和「使用中」，就知道选中了哪条线路。
+1. **打开 AstraLink**　[下载压缩包](https://github.com/kkwang-12/AstraLink/releases/latest/download/Astra-Windows-x64.zip)，完整解压后双击 `Astra.exe`。
+2. **添加客户端**　启动代理客户端，在 AstraLink 里点「＋ 添加」，选择程序并填写 HTTP 或混合端口。例如，地址是 `127.0.0.1:7890`，就填 `7890`。不同客户端要用不同的端口。
+3. **选一条线路**　点「一键选优」。窗口顶部显示「已连接」后，列表里标有「使用中」的就是当前线路。
 
-> **只想测速？** 「自动优选」默认开启，可能会更改 Windows 系统代理。先关掉它，添加客户端后再点「重新测速」。
+默认情况下，AstraLink 比较的是不同客户端的线路。使用 Clash Verge Rev 时，如果能识别本地控制管道和包含日本节点的选择组，还可以逐个检测并切换日本节点。其他客户端的组内节点仍由客户端自己管理。
 
-## 只开今天要用的
+## 查看测速记录
 
-点开客户端，查看最近 12 轮测速。轻点柱状图，切换到最近 30 轮。
+点开一条线路，可以看到最近 12 轮检测结果。点击柱状图，切换到最近 30 轮。
 
-![Clash Verge 详情页显示最近 12 轮的测试结果、成功率和响应中位数。](docs/history.png)
+![线路详情中的响应中位数、成功率和最近 12 轮检测结果](docs/history.png)
+
+## 手动管理线路
 
 | 想做什么 | 怎么做 |
 | --- | --- |
-| 指定一条线路 | 点这一行的「切换」。想一直用它，先关闭「自动优选」。 |
-| 今天不用 | 点「停用」。Astra 会尝试退出对应程序，保留配置和历史。下次点「启用」即可。 |
-| 以后都不用 | 点「删除」并确认。只移除 Astra 中的配置和记录，保留原程序。 |
-| 在后台运行 | 点窗口右上角的 ×，选「收到托盘」。要完全退出，右键托盘图标，选「退出监测，保留代理」。 |
+| 固定使用一条线路 | 关闭「自动优选」，再点目标线路的「切换」。 |
+| 暂时不用某个客户端 | 点「停用」。AstraLink 会尝试退出该客户端，保留配置和历史。需要时再点「启用」。 |
+| 移除客户端 | 点「删除」并确认。只删除 AstraLink 里的配置和记录，原程序会保留。 |
+| 在后台运行 | 点窗口右上角的 ×，选择「收到托盘」。 |
+| 退出并保留当前代理 | 右键托盘图标，选择「退出监测，保留代理」。 |
 
-停用或删除当前线路前，Astra 会先尝试切到备用线路。没有可用备选时，会保留当前连接。
+停用或删除当前线路前，AstraLink 会先尝试切到备用线路。如果没有可用的备选，会保留当前连接。
 
 ## 常见问题
 
@@ -50,14 +53,14 @@
 
 先启动客户端，再点「＋ 添加」。也可以点「选择程序」，手动选取 `.exe`。仅开启 TUN 或 SOCKS 时，还需启用 HTTP 或混合端口。
 
-如果端口由独立程序监听，展开「代理核心」，选取对应文件，例如 `verge-mihomo.exe`。只添加信任的程序，Astra 会尝试启动已启用的客户端。停用时，若正常退出失败，它会尝试结束已确认归属的程序和专属代理核心。
+如果端口由独立程序监听，展开「代理核心」，选取对应文件，例如 `verge-mihomo.exe`。只添加信任的程序，AstraLink 会尝试启动已启用的客户端。停用时，若正常退出失败，它会尝试结束已确认归属的程序和专属代理核心。
 
 </details>
 
 <details>
 <summary>为什么显示「其他代理」？</summary>
 
-Windows 正在使用自动配置脚本（PAC）或未加入 Astra 的代理地址。Astra 会保留原设置，仅测速。请核对系统代理地址，尽量只让一个程序管理系统代理。只有跟随系统代理的应用才会随之切换。
+Windows 正在使用自动配置脚本（PAC）或未加入 AstraLink 的代理地址。AstraLink 会保留原设置，仅测速。请核对系统代理地址，尽量只让一个程序管理系统代理。只有跟随系统代理的应用才会随之切换。
 
 </details>
 
@@ -68,14 +71,7 @@ Windows 正在使用自动配置脚本（PAC）或未加入 Astra 的代理地�
 
 ![当前连接特写。节点延迟 74 ms，响应中位数 177 ms，成功率 100%。](docs/connection.png)
 
-每轮至少通过 2 项检测才有资格入选。Astra 结合本轮表现、最近最多 30 轮的成功率和响应中位数评分。正常情况下约每两分钟复测一次。切换后复测失败，会尝试恢复原设置。[查看选优规则](Engine.cs)
-
-</details>
-
-<details>
-<summary>「日本优先」适用于哪些客户端？</summary>
-
-Astra 识别到 Clash Verge Rev、对应的本地控制管道和包含日本节点的选择组时，可以逐节点检测并切换。其他客户端自行管理节点。
+每轮至少通过 2 项检测才有资格入选。AstraLink 综合本轮通过数、最近最多 30 轮的成功率和本轮响应中位数评分。[查看选优规则](Engine.cs)
 
 </details>
 
@@ -89,7 +85,7 @@ Astra 识别到 Clash Verge Rev、对应的本地控制管道和包含日本节�
 <details>
 <summary>测速会访问哪些网站？数据存在哪里？</summary>
 
-Astra 通过各客户端访问 `www.gstatic.com`、`www.google.com` 和 `cp.cloudflare.com` 的 `/generate_204`，并直连 `www.baidu.com` 检查基础网络。
+AstraLink 通过各客户端访问 `www.gstatic.com`、`www.google.com` 和 `cp.cloudflare.com` 的 `/generate_204`，并直连 `www.baidu.com` 检查基础网络。
 
 配置、程序路径、测速历史、节点信息和日志保存在 `%LOCALAPPDATA%\AstraLineAssistant`。提交问题前，请遮住私人路径、节点名称和订阅信息。
 
@@ -101,8 +97,8 @@ Astra 通过各客户端访问 `www.gstatic.com`、`www.google.com` 和 `cp.clou
 在 Windows x64 上使用 Git 和 PowerShell 7。首次构建会下载 WebView2 SDK 并校验 SHA-256。
 
 ```powershell
-git clone https://github.com/kkwang-12/Astra-Line-Assistant.git
-Set-Location Astra-Line-Assistant
+git clone https://github.com/kkwang-12/AstraLink.git
+Set-Location AstraLink
 .\build.ps1
 .\dist\Astra.exe
 ```
@@ -118,6 +114,6 @@ Get-Content .\check.txt
 
 ---
 
-[反馈问题](https://github.com/kkwang-12/Astra-Line-Assistant/issues)　·　[MIT 许可证](LICENSE)
+[反馈问题](https://github.com/kkwang-12/AstraLink/issues)　·　[MIT 许可证](LICENSE)
 
-Astra 是独立个人项目。MIT 许可证适用于项目代码。应用图标及第三方标识归各自权利人所有。WebView2 许可和声明随压缩包提供。
+AstraLink 是独立个人项目。MIT 许可证适用于项目代码。应用图标及第三方标识归各自权利人所有。WebView2 许可和声明随压缩包提供。
