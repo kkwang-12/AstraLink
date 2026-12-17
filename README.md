@@ -4,7 +4,7 @@
 
 [下载 Windows x64 版](https://github.com/kkwang-12/Astra-Line-Assistant/releases/latest/download/Astra-Windows-x64.zip)　·　[安装与使用](#安装与使用)　·　[发行说明](https://github.com/kkwang-12/Astra-Line-Assistant/releases/latest)
 
-![Astra 主窗口，Clash Verge 正在使用，另外两个客户端已停用。](docs/hero.png)
+![一键测速，自动选优。Astra 主窗口展示当前连接和多客户端线路列表。](docs/overview.jpg)
 
 ## 适合谁
 
@@ -18,6 +18,8 @@
 
 你需要自备客户端和线路。其他客户端自行管理组内节点。
 
+![线路不稳，自动切换。在线路列表下方开启「自动优选」。](docs/auto-switch.jpg)
+
 ## 安装与使用
 
 1. **解压即用。** [下载压缩包](https://github.com/kkwang-12/Astra-Line-Assistant/releases/latest/download/Astra-Windows-x64.zip)，全部解压，双击 `Astra.exe`。适用于 Windows 10 22H2 和 Windows 11 x64。
@@ -28,9 +30,9 @@
 
 ## 只开今天要用的
 
-点开客户端名称，就能查看最近 12 轮或 30 轮的表现。
+点开客户端，查看最近 12 轮测速。轻点柱状图，切换到最近 30 轮。
 
-![在 Astra 中添加客户端、查看测速历史和管理线路。](docs/clients.png)
+![Clash Verge 详情页显示最近 12 轮的测试结果、成功率和响应中位数。](docs/history.jpg)
 
 | 想做什么 | 怎么做 |
 | --- | --- |
@@ -60,9 +62,11 @@ Windows 正在使用自动配置脚本（PAC）或未加入 Astra 的代理地�
 </details>
 
 <details>
-<summary>为什么图里同时有 75 ms 和 238 ms？</summary>
+<summary>节点延迟和响应中位数有什么区别？</summary>
 
-75 ms 是单个节点的延迟。238 ms 是通过客户端访问检测网址的响应中位数。比较线路时，先看请求是否成功，再看耗时。
+图中的 **74 ms** 是单个节点的延迟，**177 ms** 是通过客户端访问检测网址的响应中位数。比较线路时，先看请求是否成功，再看耗时。
+
+![当前连接特写。节点延迟 74 ms，响应中位数 177 ms，成功率 100%。](docs/connection.jpg)
 
 每轮至少通过 2 项检测才有资格入选。Astra 结合本轮表现、最近最多 30 轮的成功率和响应中位数评分。正常情况下约每两分钟复测一次。切换后复测失败，会尝试恢复原设置。[查看选优规则](Engine.cs)
 
