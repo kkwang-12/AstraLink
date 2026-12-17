@@ -4,7 +4,7 @@
 
 [下载 Windows x64 版](https://github.com/kkwang-12/Astra-Line-Assistant/releases/latest/download/Astra-Windows-x64.zip)　·　[安装与使用](#安装与使用)　·　[发行说明](https://github.com/kkwang-12/Astra-Line-Assistant/releases/latest)
 
-![一键测速，自动选优。Astra 主窗口展示当前连接和多客户端线路列表。](docs/overview.jpg)
+![一键测速，自动选优。Astra 主窗口展示当前连接和多客户端线路列表。](docs/overview.png)
 
 ## 适合谁
 
@@ -18,7 +18,7 @@
 
 你需要自备客户端和线路。其他客户端自行管理组内节点。
 
-![线路不稳，自动切换。在线路列表下方开启「自动优选」。](docs/auto-switch.jpg)
+![线路不稳，自动切换。在线路列表下方开启「自动优选」。](docs/auto-switch.png)
 
 ## 安装与使用
 
@@ -32,7 +32,7 @@
 
 点开客户端，查看最近 12 轮测速。轻点柱状图，切换到最近 30 轮。
 
-![Clash Verge 详情页显示最近 12 轮的测试结果、成功率和响应中位数。](docs/history.jpg)
+![Clash Verge 详情页显示最近 12 轮的测试结果、成功率和响应中位数。](docs/history.png)
 
 | 想做什么 | 怎么做 |
 | --- | --- |
@@ -66,7 +66,7 @@ Windows 正在使用自动配置脚本（PAC）或未加入 Astra 的代理地�
 
 图中的 **74 ms** 是单个节点的延迟，**177 ms** 是通过客户端访问检测网址的响应中位数。比较线路时，先看请求是否成功，再看耗时。
 
-![当前连接特写。节点延迟 74 ms，响应中位数 177 ms，成功率 100%。](docs/connection.jpg)
+![当前连接特写。节点延迟 74 ms，响应中位数 177 ms，成功率 100%。](docs/connection.png)
 
 每轮至少通过 2 项检测才有资格入选。Astra 结合本轮表现、最近最多 30 轮的成功率和响应中位数评分。正常情况下约每两分钟复测一次。切换后复测失败，会尝试恢复原设置。[查看选优规则](Engine.cs)
 
