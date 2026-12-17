@@ -1,6 +1,7 @@
 # AstraLink
 
-在一个窗口里比较多个代理客户端的线路。连接不稳时，AstraLink 会自动尝试切换到更稳的那一条。
+**我受不了三个梯子打架，自己写了个助手调度它们。**
+封装订阅拿不到链接，跨客户端自动选优只能靠它。多节点管理，自动择优切换
 
 [下载 Windows x64 版](https://github.com/kkwang-12/AstraLink/releases/latest/download/Astra-Windows-x64.zip)　·　[快速开始](#快速开始)　·　[发行说明](https://github.com/kkwang-12/AstraLink/releases/latest)
 
