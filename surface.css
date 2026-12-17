@@ -1,0 +1,29 @@
+/* Full bleed. Windows supplies the material and the outer corner mask. */
+html,body,body.maximized{padding:0;background:transparent}
+body::before{content:none}
+.app,body.maximized .app{
+  max-width:none;margin:0;border:0;border-radius:0;min-height:var(--frame-height,100vh);box-shadow:none;
+  background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+  overflow:clip;grid-template-columns:minmax(0,1fr);
+  transition:opacity .35s var(--ease),transform .35s var(--ease)
+}
+.main{padding-bottom:20px;background:rgba(255,255,255,.52)}
+.hero,.auto,.sheet,.tray{
+  background:rgba(255,255,255,.65);backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.75)
+}
+.sr{top:0;left:0;margin:0}
+html{overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.043;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22%3E%3Cfilter id=%22g%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.86%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix type=%22saturate%22 values=%220%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23g)%22/%3E%3C/svg%3E") repeat}
+/* The native backdrop is simplified only during an interactive move or resize. */
+body.motion .hero,body.motion .auto,body.motion .sheet{
+ -webkit-backdrop-filter:none;backdrop-filter:none
+}
+body.motion::before{opacity:0}
+
+body.motion .overlay{width:var(--frame-width,100%);height:var(--frame-height,100vh)}
+body.motion #notice{left:calc(var(--frame-width,100%)/2);bottom:calc(100vh - var(--frame-height,100vh) + 18px)}
+
+/* Windows already has capture until this resize finishes. */
+body.sizing #app,body.sizing #app *{app-region:no-drag}
+body.motion #app{pointer-events:none}

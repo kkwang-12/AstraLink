@@ -1,0 +1,11 @@
+html{visibility:hidden}
+body{user-select:none}
+/* WebView2 handles the window move loop. Keep controls and scrolling content interactive. */
+.app,.main,.topbar,.hero{app-region:drag}
+button,[role=button],.row,.sheet,.overlay,.grip,.tray,a,input,select,textarea,[contenteditable]{app-region:no-drag}
+body:has(.overlay.open) .app,body:has(.overlay.open) .app *,
+body:has(.tray.show) .app,body:has(.tray.show) .app *{app-region:no-drag}
+#notice{position:fixed;z-index:80;bottom:18px;left:50%;transform:translateX(-50%);background:#1d1d1f;color:white;border-radius:18px;font-size:14px;padding:10px 18px}
+#sheetBars{cursor:pointer;min-width:0}#sheetBars i{flex-shrink:1}
+.sheet .sub,.hero-node{overflow-wrap:anywhere}
+@media(min-width:721px) and (max-width:1030px){.topbar,.top-actions{flex-wrap:wrap}.topbar h1{white-space:nowrap}}
